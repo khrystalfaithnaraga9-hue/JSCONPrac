@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>JS Practice Exercise</h1>
+
+        <p id = "demo1"></p>
+        <p id = "demo2"></p>
+        <p id = "demo3"></p>
+        <p id = "demo4"></p>
+        <p id = "demo5"></p>
+        <p id = "demo6"></p>
+        <p id = "demo7"></p>
+
+    <script>
+
+ // Practice 1
+ let schoolId = prompt("Are you wearing your school ID? (yes/no)");
+ schoolId = schoolId.toLowerCase();
+
+ if (schoolId == "yes") {
+    document.getElementById("demo1").innerHTML = "Welcome to the event!";
+ } else {
+    document.getElementById("demo1").innerHTML = "Please show your ID.";
+ }
+
+ //Practice 2
+ let stu = prompt("Are you a student? (yes/no)");
+ let sen = prompt("Are you a senior citizen? (yes/no)");
+ stu = stu.toLowerCase();
+ sen = sen.toLowerCase();
+
+ if ( stu == "yes" || sen == "yes" ){
+    document.getElementById("demo2").innerHTML = "You get a discounted fare.";
+ } else {
+    document.getElementById("demo2").innerHTML = "You will pay the regular fare.";
+ }
+
+ //Practice 3 
+ let score = Number(prompt("Enter your quiz score (0-100):"));
+ 
+ if (score >= 90 && score <= 100) {
+    document.getElementById("demo3").innerHTML = "Excellent";
+ } else if (score >= 75 && score <= 90) {
+    document.getElementById("demo3").innerHTML = "Good job";
+ } else if (score >= 60 && score <= 75) {
+    document.getElementById("demo3").innerHTML = "You passed"
+ } else if (score >= 0 && score <= 60) {
+    document.getElementById("demo3").innerHTML = "You need to review";
+ } else {
+    document.getElementById("demo3").innerHTML = "Invalid score";
+ }
+
+ //Practice 4
+ let data = prompt("Choose your data promo (A,B,C):");
+ data = data.toUpperCase();
+
+  switch(data) {
+    case "A":
+    document.getElementById("demo4").innerHTML = "1GB for a day";
+        break;
+    case "B":
+    document.getElementById("demo4").innerHTML = "5GB for 7 days";
+        break;
+    case "C":
+    document.getElementById("demo4").innerHTML = "10GB for 30 days";
+        break;    
+    default:
+
+    document.getElementById("demo4").innerHTML = "Invalid Choice";    
+ }
+
+  //Practice 5
+  let name = prompt("Enter your full name:");
+  name = name.toLowerCase();
+  
+  let vowelCount = 0;
+
+  for (let i = 0; i < name.length; i++) { 
+   if ( name[i] === "a" ||
+        name[i] === "e" ||
+        name[i] === "i" ||
+        name[i] === "o" ||
+        name[i] === "u" 
+      ) 
+      { vowelCount++;
+    }
+ } document.getElementById("demo5").innerHTML = "Your name contains " + vowelCount + " vowels.";
+
+  //Practice 6
+  let user = prompt("Enter a username:");
+  let space = false;
+
+  for (let i = 0; i < user.length; i++) {
+   if (user[i] === " ") {
+      space = true;
+   }
+  }
+
+  if(space) {
+   document.getElementById("demo6").innerHTML = "Username must not contain spaces.";
+  } else if(user.length< 6) {
+   document.getElementById("demo6").innerHTML = "Username must be at least 6 characters long.";
+  } else {
+   document.getElementById("demo6").innerHTML = "Valid username.";
+  }
+
+  //Practice 7
+  let rightPass = "Grade9JS";
+  let attempts = 0;
+  let inPass;
+
+  while (attempts < 3) {
+   inPass = prompt("Enter password:");
+
+  if (inPass == rightPass) {
+   document.getElementById("demo7").innerHTML = "Login Successful.";
+   break;
+  } else {
+   attempts++;
+   }
+  }
+
+  if (attempts == 3 && inPass != rightPass) {
+   document.getElementById("demo7").innerHTML = "Account Locked.";
+  }
+    </script>
+    
+</body>
+</html>
